@@ -1,0 +1,21 @@
+Just started my futures trading journey 
+Kicking things off with gold, oil, and wheat ..pulling the data in Python, plotting charts, and comparing how they move.
+Excited to keep building skills in analysis and risk management. Always open to insights from others trading or studying futures.
+
+import yfinance as yf
+import matplotlib.pyplot as plt
+
+# Futures tickers
+tickers = ["GC=F", "CL=F", "ZW=F"]
+
+# Create figure with one subplot per ticker
+fig, axes = plt.subplots(len(tickers), 1, figsize=(12, 8), sharex=True)
+
+for i, ticker in enumerate(tickers):
+    data = yf.download(ticker, start="2023-01-01")
+    axes[i].plot(data.index, data["Close"], label=ticker)
+    axes[i].set_title(f"{ticker} Futures (Close)")
+    axes[i].set_ylabel("Price (USD)")
+    axes[i].legend()
+
+plt.xlabel("Date")
