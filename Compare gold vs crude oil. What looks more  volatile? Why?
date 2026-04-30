@@ -1,0 +1,31 @@
+Compare gold vs crude oil. What looks more  volatile? Why?
+import yfinance as yf
+import matplotlib.pyplot as plt
+
+# Download Gold futures
+gold = yf.download("GC=F", start="2020-01-01")
+#tickers = ["GC=F", "CL=F", "ZW=F"]
+# Calculate returns
+gold["Returns"] = gold["Close"].pct_change()
+
+# Drop NaN returns for plotting
+returns = gold["Returns"].dropna()
+
+# Histogram of returns
+plt.figure(figsize=(8,4))
+plt.hist(returns, bins=50, edgecolor='black')
+plt.title("Histogram of Gold Returns")
+plt.xlabel("Returns")
+plt.ylabel("Frequency")
+plt.show()
+
+# Calculate rolling volatility (20-day standard deviation)
+gold["RollingVol"] = gold["Returns"].rolling(window=20).std()
+
+# Plot rolling volatility
+plt.figure(figsize=(12,4))
+plt.plot(gold.index, gold["RollingVol"])
+plt.title("20-Day Rolling Volatility of Gold")
+plt.xlabel("Date")
+plt.ylabel("Volatility")
+plt.show()
